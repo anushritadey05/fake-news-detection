@@ -50,6 +50,6 @@ def predict():
         logger.error("Model files not found")
         return jsonify({"error": "Model not loaded. Please train the model first."}), 503
 
-    except Exception as e:
+    except Exception:
         logger.exception("Prediction error")
-        return jsonify({"error": f"Prediction failed: {str(e)}"}), 500
+        return jsonify({"error": "An internal error occurred. Please try again."}), 500
